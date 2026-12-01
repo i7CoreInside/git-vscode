@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loamline — Trail-tested MTB components</title>
+    <meta
+      name="description"
+      content="Demo storefront for mountain bike parts: suspension, wheels, tires, brakes, drivetrain and cockpit."
+    />
+    <meta name="theme-color" content="#e2621b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 33 15 12l6 10 5-7 11 18Z' fill='%23e2621b'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#app">Skip to content</a>
+    <svg id="topoBg" class="topo-bg" aria-hidden="true"></svg>
+
+    <div class="announce" id="announce" role="note">
+      <span id="announceText"></span>
+      <button class="announce-x" data-action="hide-announce" aria-label="Dismiss announcement">&times;</button>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="#/" class="brand" aria-label="Home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M3 33 15 12l6 10 5-7 11 18Z" style="fill: var(--accent)" />
+            <path d="M15 12l3 5-3.5 1.5L12 17Z" style="fill: var(--surface)" />
+            <circle cx="31" cy="8" r="3" style="fill: var(--ink)" />
+          </svg>
+          <span class="brand-text">
+            <strong id="brandName">LOAMLINE</strong>
+            <small id="brandTagline"></small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main">
+          <button class="nav-link" data-action="go-shop">Shop all</button>
+          <button class="nav-link" data-action="go-signs">Ride styles</button>
+        </nav>
+
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+          <span class="sr-only">Search parts</span>
+          <input id="search" type="search" placeholder="Search forks, tires, rotors…" autocomplete="off" />
+          <kbd class="hide-sm">/</kbd>
+        </label>
+
+        <div class="header-actions">
+          <button class="icon-btn" data-action="open-customizer" aria-label="Customize store">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+              <circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" />
+            </svg>
+            <span class="hide-sm">Customize</span>
+          </button>
+          <button class="icon-btn cart-btn" id="cartBtn" data-action="open-cart" aria-label="Open cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span class="hide-sm">Cart</span>
+            <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-about">
+          <strong class="footer-brand" id="footerBrand">LOAMLINE</strong>
+          <p>Parts for people who'd rather be riding. This is a demo storefront — no real orders are placed and no payments are processed.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul class="footer-links" id="footerCats"></ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul class="footer-links plain">
+            <li>60-day dirt-tested returns</li>
+            <li>Free setup &amp; sizing advice</li>
+            <li>Workshop open Mon–Sat, 8–5</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trail legend</h4>
+          <ul class="footer-links plain" id="footerLegend"></ul>
+        </div>
+      </div>
+      <p class="wrap fine">&copy; <span id="year"></span> <span id="footerName">Loamline</span>. Ride responsibly — stay on the trail.</p>
+    </footer>
+
+    <div class="scrim" id="scrim" data-action="close-panels" hidden></div>
+
+    <!-- Cart drawer -->
+    <aside class="drawer" id="cartDrawer" aria-label="Shopping cart" tabindex="-1" inert>
+      <header class="drawer-head">
+        <h2>Your cart</h2>
+        <button class="icon-btn" data-action="close-panels" aria-label="Close cart">&times;</button>
+      </header>
+      <div class="ship-meter" id="shipMeter"></div>
+      <div class="drawer-body" id="cartItems"></div>
+      <footer class="drawer-foot" id="cartFoot"></footer>
+    </aside>
+
+    <!-- Customizer drawer -->
+    <aside class="drawer drawer-left customizer" id="customizer" aria-label="Customize store" tabindex="-1" inert>
+      <header class="drawer-head">
+        <div>
+          <h2>Make it yours</h2>
+          <p class="muted small">Every change previews live and saves automatically.</p>
+        </div>
+        <button class="icon-btn" data-action="close-panels" aria-label="Close customizer">&times;</button>
+      </header>
+
+      <div class="drawer-body cz">
+        <details class="cz-group" open>
+          <summary>Brand &amp; copy</summary>
+          <label class="field"><span>Store name</span><input data-set="storeName" maxlength="24" /></label>
+          <label class="field"><span>Tagline</span><input data-set="tagline" maxlength="48" /></label>
+          <label class="field"><span>Hero headline</span><input data-set="heroTitle" maxlength="70" /></label>
+          <label class="field"><span>Hero text</span><textarea data-set="heroSub" rows="3" maxlength="260"></textarea></label>
+          <label class="field">
+            <span>Announcement bar</span>
+            <input data-set="announcement" maxlength="140" />
+            <small class="muted"><code>{freeShip}</code> inserts the free-shipping threshold in the shopper's currency.</small>
+          </label>
+          <label class="switch"><input type="checkbox" data-set="showAnnouncement" /><span>Show announcement bar</span></label>
+          <label class="switch"><input type="checkbox" data-set="showHero" /><span>Show hero banner</span></label>
+        </details>
+
+        <details class="cz-group" open>
+          <summary>Theme</summary>
+          <div class="presets" id="presets"></div>
+          <fieldset class="seg">
+            <legend>Mode</legend>
+            <label><input type="radio" name="cz-mode" value="light" data-set="mode" /><span>Light</span></label>
+            <label><input type="radio" name="cz-mode" value="dark" data-set="mode" /><span>Dark</span></label>
+            <label><input type="radio" name="cz-mode" value="auto" data-set="mode" /><span>Auto</span></label>
+          </fieldset>
+          <label class="field field-inline"><span>Accent colour</span><input type="color" data-set="accent" /></label>
+          <label class="field">
+            <span>Typeface</span>
+            <select data-set="font">
+              <option value="grotesk">Heavy Grotesk</option>
+              <option value="condensed">Race Number Condensed</option>
+              <option value="serif">Field Journal (serif)</option>
+              <option value="mono">Workshop Mono</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Corner radius <output data-out="radius"></output></span>
+            <input type="range" min="0" max="28" data-set="radius" />
+          </label>
+        </details>
+
+        <details class="cz-group">
+          <summary>Layout</summary>
+          <label class="field">
+            <span>Max products per row <output data-out="columns"></output></span>
+            <input type="range" min="2" max="5" data-set="columns" />
+          </label>
+          <fieldset class="seg">
+            <legend>Card style</legend>
+            <label><input type="radio" name="cz-card" value="outlined" data-set="cardStyle" /><span>Outlined</span></label>
+            <label><input type="radio" name="cz-card" value="elevated" data-set="cardStyle" /><span>Elevated</span></label>
+            <label><input type="radio" name="cz-card" value="flat" data-set="cardStyle" /><span>Flat</span></label>
+            <label><input type="radio" name="cz-card" value="poster" data-set="cardStyle" /><span>Poster</span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Density</legend>
+            <label><input type="radio" name="cz-density" value="compact" data-set="density" /><span>Compact</span></label>
+            <label><input type="radio" name="cz-density" value="cozy" data-set="density" /><span>Cozy</span></label>
+            <label><input type="radio" name="cz-density" value="airy" data-set="density" /><span>Airy</span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Catalog view</legend>
+            <label><input type="radio" name="cz-view" value="grid" data-set="view" /><span>Grid</span></label>
+            <label><input type="radio" name="cz-view" value="list" data-set="view" /><span>List</span></label>
+          </fieldset>
+          <label class="switch"><input type="checkbox" data-set="topo" /><span>Topographic map background</span></label>
+          <label class="switch"><input type="checkbox" data-set="motion" /><span>Animations</span></label>
+        </details>
+
+        <details class="cz-group">
+          <summary>Region</summary>
+          <label class="field">
+            <span>Currency</span>
+            <select data-set="currency">
+              <option value="USD">USD — US dollar</option>
+              <option value="CAD">CAD — Canadian dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GBP">GBP — British pound</option>
+              <option value="AUD">AUD — Australian dollar</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Weight units</span>
+            <select data-set="units">
+              <option value="g">Grams (weight weenie)</option>
+              <option value="oz">Ounces</option>
+            </select>
+          </label>
+        </details>
+
+        <details class="cz-group">
+          <summary>Save &amp; share theme</summary>
+          <p class="muted small">Export your setup as JSON to back it up or load it on another device.</p>
+          <div class="cz-actions">
+            <button class="btn btn-sm" data-action="export-config">Export JSON</button>
+            <label class="btn btn-sm btn-ghost file-btn">Import JSON<input type="file" id="importConfig" accept="application/json,.json" /></label>
+            <button class="btn btn-sm btn-ghost danger" data-action="reset-config">Reset all</button>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <dialog id="productDialog" class="product-dialog" aria-label="Product details"></dialog>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
